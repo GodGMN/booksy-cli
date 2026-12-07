@@ -10,6 +10,7 @@ import (
 	"sort"
 	"strings"
 	"sync"
+	"time"
 )
 
 const (
@@ -115,10 +116,17 @@ func business() map[string]any {
 	}
 }
 
+// upcomingDay is the date of the invented upcoming appointment. It moves with
+// the clock so the appointment never slips into the past.
+func upcomingDay() string {
+	return time.Now().AddDate(0, 0, 30).Format("2006-01-02")
+}
+
 func appointment(status string) map[string]any {
+	day := upcomingDay()
 	return map[string]any{
 		"appointment_uid": AppointUID, "_version": AppointVer, "status": status,
-		"booked_from": "2026-12-04T18:00", "booked_till": "2026-12-04T18:30", "timezone_name": "Europe/Madrid",
+		"booked_from": day + "T18:00", "booked_till": day + "T18:30", "timezone_name": "Europe/Madrid",
 		"total": "11,00 €", "actions": map[string]any{"cancel": status == "A", "change": status == "A"},
 		"business":    map[string]any{"id": BusinessID, "name": "Barberia Test", "url": "3349_barberia-test_barberia_53009_madrid"},
 		"subbookings": []map[string]any{{"service": map[string]any{"name": "Corte de pelo", "variant": map[string]any{"id": VariantID}}, "staffer": map[string]any{"name": "Javier"}}},
@@ -246,7 +254,8 @@ func (s *Server) serve(w http.ResponseWriter, r *http.Request) {
 		}
 		s.nextDraft++
 		id := fmt.Sprintf("%s%d", DraftPrefix, s.nextDraft)
-		s.drafts[id] = map[string]any{"version": "v1", "status": "X", "from": "2026-12-04T18:00", "till": "2026-12-04T18:30", "core_id": nil, "staffer": nil}
+		day := upcomingDay()
+		s.drafts[id] = map[string]any{"version": "v1", "status": "X", "from": day + "T18:00", "till": day + "T18:30", "core_id": nil, "staffer": nil}
 		write(w, 201, s.draftJSON(id))
 	case r.Method == "POST" && strings.HasPrefix(path, "/drafts/"):
 		parts := strings.Split(strings.Trim(path, "/"), "/")
