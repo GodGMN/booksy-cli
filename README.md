@@ -2,7 +2,7 @@
 
 # booksy-cli
 
-Find, watch and book [Booksy](https://booksy.com) appointments from the terminal.
+Find a [Booksy](https://booksy.com) appointment that fits your schedule, or get notified when an earlier slot opens.
 
 ```bash
 booksy earliest barba --near Valencia --when "mon-fri 16:00-close" --when sat --format pretty
@@ -15,14 +15,11 @@ Tue 27 Oct  16:00  Barbershop Barberia Fabián Fe…  425m  Recorte de la barba 
 Recorte de la barba · 15 businesses checked, 2026-10-27 to 2026-11-09 · book with: booksy book BUSINESS_ID --service VARIANT --at DATETIME
 ```
 
-- **Search** businesses around any place, and read their services, staff, hours and reviews.
-- **Open slots** for a service, filtered by your real schedule: `--when "mon-fri 16:00-close" --when sat`.
-- **The earliest slot anywhere:** the same kind of service compared across nearby businesses.
-- **Watch for cancellations:** get a phone notification (ntfy, Discord, Slack, a script) when an earlier slot opens.
-- **Book, reschedule and cancel** from your own account, always with a summary and a confirmation first.
-- **Made for scripts and AI agents:** JSON output, stable exit codes, machine-readable errors, `--dry-run`, and a usage guide built into the binary.
+- **Search by your schedule.** Open slots that fit `--when "mon-fri 16:00-close" --when sat`, for one business or the earliest across every business nearby.
+- **Watch for openings.** Get a phone notification (ntfy, Discord, Slack, a script) when an earlier slot opens.
+- **Book from the terminal.** Book, reschedule and cancel from your own account, always with a summary and a confirmation first.
 
-One static binary for Linux, macOS and Windows. No login is needed to search, check slots or watch.
+One static binary for Linux, macOS and Windows, with JSON output and stable exit codes for scripts and AI agents. No login is needed to search, check slots or watch.
 
 ## Install
 
@@ -47,7 +44,7 @@ booksy slots 3349 --service "corte de pelo" --when "mon-fri 17:00-close" --when 
 booksy book 3349 --service "corte de pelo" --first --when "mon-fri 17:00-close" --dry-run --format pretty
 
 # or get told when something earlier opens up
-booksy watch add slots 3349 --service "corte de pelo" --before 2026-11-15 --notify phone
+booksy watch add slots 3349 --service "corte de pelo" --before YYYY-MM-DD --notify phone   # your deadline
 booksy watch service install
 ```
 
